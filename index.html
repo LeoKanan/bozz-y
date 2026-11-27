@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOZZ-Y · Play the web demo</title>
+<meta name="description" content="BOZZ-Y — bounce the destruction balls. Play the free web demo and tell us what you think.">
+<link rel="icon" href="logo.png">
+<style>
+  :root { --bg:#1a1030; --panel:#241743; --line:#3d3350; --gold:#ffd27a; --cyan:#3fe8ff; --pink:#ff3df2; --text:#f4ecd8; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI",system-ui,sans-serif; }
+  body { background:var(--bg) url(bg.jpg) center top / cover fixed; min-height:100vh; }
+  body::before { content:""; position:fixed; inset:0; background:rgba(20,10,40,.72); z-index:-1; }
+  header { text-align:center; padding:14px 16px 4px; }
+  header img { width:min(320px,70vw); height:auto; }
+  main { display:flex; gap:20px; align-items:flex-start; justify-content:center; padding:8px 16px 32px; max-width:1680px; margin:0 auto; }
+  .game { flex:1 1 auto; max-width:1180px; min-width:0; }
+  .frame { position:relative; width:100%; aspect-ratio:16/9; background:#000; border:2px solid var(--cyan); border-radius:12px; overflow:hidden; box-shadow:0 0 28px rgba(63,232,255,.35); }
+  #unity-canvas { width:100%; height:100%; display:block; background:#120a22; }
+  #loading { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:#120a22; }
+  #loading .bar { width:min(420px,70%); height:14px; border-radius:7px; background:#2c1f4d; overflow:hidden; border:1px solid var(--line); }
+  #loading .fill { height:100%; width:0; background:linear-gradient(90deg,var(--cyan),var(--pink)); transition:width .2s; }
+  .tools { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:10px; font-size:14px; opacity:.85; flex-wrap:wrap; }
+  button { background:var(--gold); color:#1a1030; border:0; border-radius:8px; padding:8px 14px; font-weight:700; cursor:pointer; }
+  aside { flex:0 0 400px; background:var(--panel); border:2px solid var(--pink); border-radius:12px; overflow:hidden; box-shadow:0 0 24px rgba(255,61,242,.25); }
+  aside h2 { margin:0; padding:12px 16px; font-size:18px; color:var(--gold); border-bottom:1px solid var(--line); }
+  aside iframe { width:100%; height:calc(100vh - 170px); min-height:560px; border:0; background:#fff; display:block; }
+  .mobile-note { display:none; }
+  @media (max-width:1100px) {
+    main { flex-direction:column; align-items:stretch; }
+    aside { flex:none; }
+    aside iframe { height:900px; }
+  }
+  @media (max-width:700px) { .mobile-note { display:block; text-align:center; color:var(--gold); padding:0 16px; } }
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt="BOZZ-Y — Bounce the destruction balls"></header>
+<p class="mobile-note">Melhor no computador, com mouse e teclado · Best on a computer with mouse and keyboard</p>
+<main>
+  <section class="game">
+    <div class="frame">
+      <canvas id="unity-canvas" tabindex="-1"></canvas>
+      <div id="loading"><div>Carregando · Loading…</div><div class="bar"><div class="fill" id="fill"></div></div></div>
+    </div>
+    <div class="tools">
+      <span>WASD: andar / move · Clique / Click: barreira / barrier · Roda ou Q / Wheel or Q: girar / rotate · Esc: pausa / pause</span>
+      <button onclick="window.unityInstance && unityInstance.SetFullscreen(1)">⛶ Tela cheia / Fullscreen</button>
+    </div>
+  </section>
+  <aside>
+    <h2>Conta pra gente! · Tell us what you think</h2>
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfbWPr3mSEanxriiGqdtFcrepqDjZLDL1UR0O-Kl5tzxIJpSg/viewform?embedded=true" loading="lazy" title="BOZZ-Y feedback">Carregando…</iframe>
+  </aside>
+</main>
+<script src="Build/Web.loader.js"></script>
+<script>
+  createUnityInstance(document.querySelector("#unity-canvas"), {
+    dataUrl: "Build/Web.data.unityweb",
+    frameworkUrl: "Build/Web.framework.js.unityweb",
+    codeUrl: "Build/Web.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "MadCat Games",
+    productName: "Bozz-Y",
+    productVersion: "1.0",
+  }, p => { document.getElementById("fill").style.width = (100 * p) + "%"; })
+  .then(inst => { window.unityInstance = inst; document.getElementById("loading").remove(); })
+  .catch(e => { document.querySelector("#loading div").textContent = "Erro ao carregar: " + e; });
+</script>
+</body>
+</html>
