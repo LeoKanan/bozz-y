@@ -64,6 +64,7 @@
     companyName: "MadCat Games",
     productName: "Bozz-Y",
     productVersion: "1.0",
+    autoSyncPersistentDataPath: true,
   }, p => { document.getElementById("fill").style.width = (100 * p) + "%"; })
   .then(inst => { window.unityInstance = inst; document.getElementById("loading").remove(); })
   .catch(e => { document.querySelector("#loading div").textContent = "Erro ao carregar: " + e; });
