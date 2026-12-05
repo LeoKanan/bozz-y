@@ -13,7 +13,7 @@
               touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; overscroll-behavior:none; }
   #unity-canvas { position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; display:block; background:#120a22; touch-action:none; }
   #loading { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:#1a1030; z-index:2; }
-  #loading img { width:min(260px,60vw); }
+  #loading img { width:min(380px,70vw); }
   .bar { width:min(320px,70vw); height:10px; border:2px solid #3fe8ff; border-radius:6px; overflow:hidden; }
   .fill { height:100%; width:0; background:#3fe8ff; }
   #fs { position:fixed; top:8px; left:50%; transform:translateX(-50%); z-index:3; background:#ffd27a; color:#1a1030; border:0; border-radius:8px;
@@ -27,10 +27,10 @@
 </head>
 <body>
 <canvas id="unity-canvas" tabindex="-1"></canvas>
-<div id="loading"><img src="../logo.png" alt="BOZZ-Y"><div>Carregando · Loading…</div><div class="bar"><div class="fill" id="fill"></div></div></div>
+<div id="loading"><img src="../logo.png?v=20261205185129" alt="BOZZ-Y"><div>Carregando · Loading…</div><div class="bar"><div class="fill" id="fill"></div></div></div>
 <button id="fs">⛶ Tela cheia</button>
 <div id="rotate"><div class="ph">📱</div><div>Gire o celular · Rotate your phone</div></div>
-<script src="Build/WebMobile.loader.js?v=20261205183657"></script>
+<script src="Build/WebMobile.loader.js?v=20261205185129"></script>
 <script>
   const fs = document.getElementById("fs");
   function goFull() {
@@ -41,9 +41,9 @@
   fs.onclick = goFull;
   document.addEventListener("fullscreenchange", () => { fs.style.display = document.fullscreenElement ? "none" : ""; });
   createUnityInstance(document.querySelector("#unity-canvas"), {
-    dataUrl: "Build/WebMobile.data.unityweb?v=20261205183657",
-    frameworkUrl: "Build/WebMobile.framework.js.unityweb?v=20261205183657",
-    codeUrl: "Build/WebMobile.wasm.unityweb?v=20261205183657",
+    dataUrl: "Build/WebMobile.data.unityweb?v=20261205185129",
+    frameworkUrl: "Build/WebMobile.framework.js.unityweb?v=20261205185129",
+    codeUrl: "Build/WebMobile.wasm.unityweb?v=20261205185129",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "MadCat Games",
     productName: "Bozz-Y",
