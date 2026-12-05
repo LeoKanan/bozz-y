@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1a1030">
+<title>BOZZ-Y · Mobile test</title>
+<link rel="icon" href="../logo.png">
+<style>
+  html,body { margin:0; width:100%; height:100%; overflow:hidden; background:#1a1030; color:#f4ecd8; font-family:"Segoe UI",system-ui,sans-serif;
+              touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; overscroll-behavior:none; }
+  #unity-canvas { position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; display:block; background:#120a22; touch-action:none; }
+  #loading { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:#1a1030; z-index:2; }
+  #loading img { width:min(260px,60vw); }
+  .bar { width:min(320px,70vw); height:10px; border:2px solid #3fe8ff; border-radius:6px; overflow:hidden; }
+  .fill { height:100%; width:0; background:#3fe8ff; }
+  #fs { position:fixed; top:8px; left:50%; transform:translateX(-50%); z-index:3; background:#ffd27a; color:#1a1030; border:0; border-radius:8px;
+        padding:6px 12px; font-weight:700; font-size:14px; opacity:.85; }
+  #rotate { display:none; position:fixed; inset:0; z-index:4; background:#1a1030; align-items:center; justify-content:center; flex-direction:column;
+            gap:12px; text-align:center; padding:24px; font-size:20px; color:#ffd27a; }
+  #rotate .ph { font-size:64px; animation:rot 1.6s ease-in-out infinite; }
+  @keyframes rot { 0%,30% { transform:rotate(0) } 60%,100% { transform:rotate(-90deg) } }
+  @media (orientation:portrait) { #rotate { display:flex; } }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="loading"><img src="../logo.png" alt="BOZZ-Y"><div>Carregando · Loading…</div><div class="bar"><div class="fill" id="fill"></div></div></div>
+<button id="fs">⛶ Tela cheia</button>
+<div id="rotate"><div class="ph">📱</div><div>Gire o celular · Rotate your phone</div></div>
+<script src="Build/WebMobile.loader.js?v=20261205183657"></script>
+<script>
+  const fs = document.getElementById("fs");
+  function goFull() {
+    const el = document.documentElement;
+    (el.requestFullscreen || el.webkitRequestFullscreen || function(){}).call(el);
+    if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {});
+  }
+  fs.onclick = goFull;
+  document.addEventListener("fullscreenchange", () => { fs.style.display = document.fullscreenElement ? "none" : ""; });
+  createUnityInstance(document.querySelector("#unity-canvas"), {
+    dataUrl: "Build/WebMobile.data.unityweb?v=20261205183657",
+    frameworkUrl: "Build/WebMobile.framework.js.unityweb?v=20261205183657",
+    codeUrl: "Build/WebMobile.wasm.unityweb?v=20261205183657",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "MadCat Games",
+    productName: "Bozz-Y",
+    productVersion: "1.0",
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+    matchWebGLToCanvasSize: true,
+    autoSyncPersistentDataPath: true,
+  }, p => { document.getElementById("fill").style.width = (100 * p) + "%"; })
+  .then(inst => { window.unityInstance = inst; document.getElementById("loading").remove(); })
+  .catch(e => { document.querySelector("#loading div").textContent = "Erro ao carregar: " + e; });
+</script>
+</body>
+</html>

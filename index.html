@@ -10,7 +10,7 @@
   :root { --bg:#1a1030; --panel:#241743; --line:#3d3350; --gold:#ffd27a; --cyan:#3fe8ff; --pink:#ff3df2; --text:#f4ecd8; }
   * { box-sizing:border-box; }
   html,body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI",system-ui,sans-serif; }
-  body { background:var(--bg) url(bg.jpg?v=20261129171005) center top / cover fixed; min-height:100vh; }
+  body { background:var(--bg) url(bg.jpg?v=20261205183657) center top / cover fixed; min-height:100vh; }
   body::before { content:""; position:fixed; inset:0; background:rgba(20,10,40,.72); z-index:-1; }
   header { text-align:center; padding:14px 16px 4px; }
   header img { width:min(320px,70vw); height:auto; }
@@ -26,7 +26,7 @@
   aside { flex:0 0 400px; background:var(--panel); border:2px solid var(--pink); border-radius:12px; overflow:hidden; box-shadow:0 0 24px rgba(255,61,242,.25); }
   aside h2 { margin:0; padding:12px 16px; font-size:18px; color:var(--gold); border-bottom:1px solid var(--line); }
   aside iframe { width:100%; height:calc(100vh - 170px); min-height:560px; border:0; background:#fff; display:block; }
-  .mobile-note { display:none; }
+  .mobile-note { display:none; } .mobile-note a, .tools a { color:var(--gold); font-weight:700; }
   @media (max-width:1100px) {
     main { flex-direction:column; align-items:stretch; }
     aside { flex:none; }
@@ -37,7 +37,7 @@
 </head>
 <body>
 <header><img src="logo.png" alt="BOZZ-Y — Bounce the destruction balls"></header>
-<p class="mobile-note">Melhor no computador, com mouse e teclado · Best on a computer with mouse and keyboard</p>
+<p class="mobile-note"><a href="mobile/">📱 No celular? Teste a versão mobile · On a phone? Try the mobile test</a></p>
 <main>
   <section class="game">
     <div class="frame">
@@ -46,6 +46,7 @@
     </div>
     <div class="tools">
       <span>WASD: andar / move · Clique / Click: barreira / barrier · Roda ou Q / Wheel or Q: girar / rotate · Esc: pausa / pause</span>
+      <a href="mobile/">📱 Versão mobile (teste)</a>
       <button onclick="window.unityInstance && unityInstance.SetFullscreen(1)">⛶ Tela cheia / Fullscreen</button>
     </div>
   </section>
@@ -54,12 +55,12 @@
     <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfbWPr3mSEanxriiGqdtFcrepqDjZLDL1UR0O-Kl5tzxIJpSg/viewform?embedded=true" loading="lazy" title="BOZZ-Y feedback">Carregando…</iframe>
   </aside>
 </main>
-<script src="Build/Web.loader.js?v=20261129171005"></script>
+<script src="Build/Web.loader.js?v=20261205183657"></script>
 <script>
   createUnityInstance(document.querySelector("#unity-canvas"), {
-    dataUrl: "Build/Web.data.unityweb?v=20261129171005",
-    frameworkUrl: "Build/Web.framework.js.unityweb?v=20261129171005",
-    codeUrl: "Build/Web.wasm.unityweb?v=20261129171005",
+    dataUrl: "Build/Web.data.unityweb?v=20261205183657",
+    frameworkUrl: "Build/Web.framework.js.unityweb?v=20261205183657",
+    codeUrl: "Build/Web.wasm.unityweb?v=20261205183657",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "MadCat Games",
     productName: "Bozz-Y",
