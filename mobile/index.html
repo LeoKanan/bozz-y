@@ -27,10 +27,10 @@
 </head>
 <body>
 <canvas id="unity-canvas" tabindex="-1"></canvas>
-<div id="loading"><img src="../logo.png?v=20261205194354" alt="BOZZ-Y"><div>Carregando · Loading…</div><div class="bar"><div class="fill" id="fill"></div></div></div>
+<div id="loading"><img src="../logo.png?v=20261206113140" alt="BOZZ-Y"><div>Carregando · Loading…</div><div class="bar"><div class="fill" id="fill"></div></div></div>
 <button id="fs">⛶ Tela cheia</button>
 <div id="rotate"><div class="ph">📱</div><div>Gire o celular · Rotate your phone</div></div>
-<script src="Build/WebMobile.loader.js?v=20261205194354"></script>
+<script src="Build/WebMobile.loader.js?v=20261206113140"></script>
 <script>
   const fs = document.getElementById("fs");
   function goFull() {
@@ -41,9 +41,9 @@
   fs.onclick = goFull;
   document.addEventListener("fullscreenchange", () => { fs.style.display = document.fullscreenElement ? "none" : ""; });
   createUnityInstance(document.querySelector("#unity-canvas"), {
-    dataUrl: "Build/WebMobile.data.unityweb?v=20261205194354",
-    frameworkUrl: "Build/WebMobile.framework.js.unityweb?v=20261205194354",
-    codeUrl: "Build/WebMobile.wasm.unityweb?v=20261205194354",
+    dataUrl: "Build/WebMobile.data.unityweb?v=20261206113140",
+    frameworkUrl: "Build/WebMobile.framework.js.unityweb?v=20261206113140",
+    codeUrl: "Build/WebMobile.wasm.unityweb?v=20261206113140",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "MadCat Games",
     productName: "Bozz-Y",
